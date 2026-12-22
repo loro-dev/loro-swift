@@ -19,3 +19,8 @@ uniffi = { version = "0.31.1", features = ["build"] }
 
 [features]
 cli = ["uniffi/cli"]
+
+# Smaller static libraries for apps: drops code unused across crates.
+[profile.release]
+lto = "fat"
+codegen-units = 1
